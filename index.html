@@ -109,22 +109,22 @@ footer{margin-top:36px;color:var(--muted);font-size:14px;line-height:1.6}
 .empty{padding:22px;text-align:center;color:var(--muted)}
 </style>
 <!--SITEKIT:HEAD:START-->
-<meta name="description" content="Average gas prices by state, region and city: the EIA weekly retail survey with a 12-week trend chart, AAA state averages, and a fill-up and road-trip cost calculator.">
+<meta name="description" content="Average gas prices by state, region and city: the EIA weekly retail survey with a 12-week trend chart, EIA state and regional prices, and a fill-up and road-trip cost calculator.">
 <link rel="canonical" href="https://gas-prices-by-state.pages.dev/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gas Prices by State">
 <meta property="og:title" content="Gas Prices by State and City">
-<meta property="og:description" content="Average gas prices by state, region and city: the EIA weekly retail survey with a 12-week trend chart, AAA state averages, and a fill-up and road-trip cost calculator.">
+<meta property="og:description" content="Average gas prices by state, region and city: the EIA weekly retail survey with a 12-week trend chart, EIA state and regional prices, and a fill-up and road-trip cost calculator.">
 <meta property="og:url" content="https://gas-prices-by-state.pages.dev/">
 <meta property="og:image" content="https://gas-prices-by-state.pages.dev/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Gas Prices by State and City">
-<meta name="twitter:description" content="Average gas prices by state, region and city: the EIA weekly retail survey with a 12-week trend chart, AAA state averages, and a fill-up and road-trip cost calculator.">
+<meta name="twitter:description" content="Average gas prices by state, region and city: the EIA weekly retail survey with a 12-week trend chart, EIA state and regional prices, and a fill-up and road-trip cost calculator.">
 <meta name="theme-color" content="#0d2233">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Gas Prices by State", "url": "https://gas-prices-by-state.pages.dev/", "description": "Average gas prices by state, region and city: the EIA weekly retail survey with a 12-week trend chart, AAA state averages, and a fill-up and road-trip cost calculator.", "inLanguage": "en-US", "publisher": {"@type": "Organization", "name": "DRV Staffing LLC", "email": "daniel@drvstaffing.com"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Gas Prices by State", "url": "https://gas-prices-by-state.pages.dev/", "description": "Average gas prices by state, region and city: the EIA weekly retail survey with a 12-week trend chart, AAA state averages, and a fill-up and road-trip cost calculator.", "applicationCategory": "ReferenceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "dateModified": "2026-12-08", "isBasedOn": ["https://www.eia.gov/petroleum/gasdiesel/", "https://gasprices.aaa.com/state-gas-price-averages/"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Gas Prices by State", "url": "https://gas-prices-by-state.pages.dev/", "description": "Average gas prices by state, region and city: the EIA weekly retail survey with a 12-week trend chart, EIA state and regional prices, and a fill-up and road-trip cost calculator.", "inLanguage": "en-US", "publisher": {"@type": "Organization", "name": "DRV Staffing LLC", "email": "daniel@drvstaffing.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Gas Prices by State", "url": "https://gas-prices-by-state.pages.dev/", "description": "Average gas prices by state, region and city: the EIA weekly retail survey with a 12-week trend chart, EIA state and regional prices, and a fill-up and road-trip cost calculator.", "applicationCategory": "ReferenceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "dateModified": "2026-12-08", "isBasedOn": ["https://www.eia.gov/petroleum/gasdiesel/"]}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PBB0ZLTGSS"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PBB0ZLTGSS');</script>
 <!-- AdSense is OFF: paste your publisher ID (ca-pub-...) into "adsense_client" in site.config.json and the build adds the AdSense script here. -->
@@ -145,12 +145,12 @@ footer{margin-top:36px;color:var(--muted);font-size:14px;line-height:1.6}
   <p>Average pump prices across all 50 states plus DC, the five EIA regions, and the ten cities the federal survey tracks — with the weekly trend and a fill-up calculator.</p>
   <div class="hero-grid">
     <div class="stat">
-      <div class="label">U.S. average · regular · AAA</div>
-      <div class="big" id="aaaBig"></div>
-      <div class="sub" id="aaaSub"></div>
+      <div class="label">State coverage · EIA</div>
+      <div class="big" id="covBig"></div>
+      <div class="sub" id="covSub"></div>
     </div>
     <div class="stat">
-      <div class="label">EIA weekly survey</div>
+      <div class="label">Weekly change · U.S. regular</div>
       <div class="big" id="eiaBig"></div>
       <div class="sub" id="eiaSub"></div>
     </div>
@@ -175,7 +175,7 @@ footer{margin-top:36px;color:var(--muted);font-size:14px;line-height:1.6}
 <section id="states">
   <h2>Average price by state</h2>
   <p class="lede" id="statesLede"></p>
-  <p class="lede" style="font-size:14px"><b>Note:</b> state averages are a dated AAA snapshot that is not refreshed automatically (there is no free official daily source for all 50 states). The regional, city and trend figures below come from the U.S. Energy Information Administration and update every week.</p>
+  <p class="lede" style="font-size:14px"><b>Coverage:</b> every price on this page comes from the U.S. Energy Information Administration (EIA) weekly retail survey and updates automatically each week. EIA publishes weekly prices for the U.S., its regions and 9 states. States without their own EIA series show their region's average, clearly labeled.</p>
   <div class="rows" id="stateRows"></div>
   <div class="card detail" id="detail" aria-live="polite"></div>
 </section>
@@ -241,40 +241,18 @@ footer{margin-top:36px;color:var(--muted);font-size:14px;line-height:1.6}
 </div>
 
 <script>
-// AAA state averages (manual dated snapshot; AAA has no free API): [state, regular, mid, premium, diesel]
-var AAA={asof:"2026-12-07",national:3.4789,prev:3.503,prevDate:"2026-12-03",monthAgo:4.149,yearAgo:2.999};
 /*DATA:EIA:START*/var EIA = {"week":"2026-11-30","released":"2026-12-01","next":"2026-12-08","updated":"2026-12-08","us":[3.505,-0.137,0.52],"regions":[["U.S. average",3.505,-0.137,0.52],["East Coast (PADD 1)",3.449,-0.133,0.518],["New England",3.633,-0.145,0.662],["Central Atlantic",3.814,-0.136,0.728],["Lower Atlantic",3.177,-0.128,0.353],["Midwest (PADD 2)",3.187,-0.193,0.447],["Gulf Coast (PADD 3)",3.065,-0.06,0.514],["Rocky Mountain (PADD 4)",3.362,-0.14,0.579],["West Coast (PADD 5)",4.693,-0.112,0.662]],"cities":[["San Francisco, CA",5.228,-0.036,0.936],["Los Angeles, CA",5.124,-0.084,0.728],["Seattle, WA",4.651,-0.117,0.35],["Chicago, IL",3.712,-0.241,0.528],["New York City, NY",3.678,-0.169,0.709],["Boston, MA",3.614,-0.127,0.644],["Miami, FL",3.386,-0.077,0.392],["Houston, TX",3.035,-0.077,0.556],["Denver, CO",2.968,-0.149,0.64],["Cleveland, OH",2.834,-0.29,0.149]],"trend":[["2026-09-14",4.319],["2026-09-21",4.478],["2026-09-28",4.465],["2026-10-05",4.354],["2026-10-12",4.331],["2026-10-19",4.284],["2026-10-26",4.269],["2026-11-02",4.153],["2026-11-09",3.995],["2026-11-16",3.805],["2026-11-23",3.642],["2026-11-30",3.505]]};/*DATA:EIA:END*/
 function fd(s,o){return new Date(s+"T12:00:00Z").toLocaleDateString("en-US",Object.assign({month:"short",day:"numeric",year:"numeric",timeZone:"UTC"},o||{}))}
-var STATES=[
-["Alabama",3.1492,3.6136,4.0299,5.1786],["Alaska",4.0312,4.2093,4.4782,5.7114],
-["Arizona",3.7400,4.0965,4.4342,5.7191],["Arkansas",3.0142,3.4877,3.8580,4.9978],
-["California",5.2950,5.5140,5.7282,7.3599],["Colorado",3.1444,3.5303,3.8478,5.0355],
-["Connecticut",3.6919,4.3801,4.7969,5.8889],["Delaware",3.4016,3.9947,4.2681,5.5730],
-["District of Columbia",3.9507,4.6094,4.9260,6.2233],["Florida",3.4150,3.8867,4.2228,5.3219],
-["Georgia",2.9821,3.4426,3.8872,5.0000],["Hawaii",5.5452,5.8504,6.0700,7.1291],
-["Idaho",3.4774,3.7840,4.0428,5.4697],["Illinois",3.6366,4.2415,4.8019,5.5103],
-["Indiana",3.3095,3.8752,4.4026,5.6868],["Iowa",3.1206,3.4741,4.0353,4.9796],
-["Kansas",3.1285,3.5004,3.8816,4.9192],["Kentucky",3.1465,3.7120,4.1243,5.2543],
-["Louisiana",3.1172,3.5948,4.0155,5.0276],["Maine",3.6160,4.1612,4.6357,5.7596],
-["Maryland",3.4463,4.0552,4.3688,5.6094],["Massachusetts",3.5853,4.2657,4.6866,5.7526],
-["Michigan",3.4053,4.0260,4.6365,5.5782],["Minnesota",3.2090,3.7022,4.2153,5.1395],
-["Mississippi",3.2070,3.6777,4.0604,5.0878],["Missouri",3.0462,3.4629,3.7953,5.0379],
-["Montana",3.3210,3.6174,3.9966,5.1357],["Nebraska",3.2846,3.6209,4.0750,5.0732],
-["Nevada",4.5003,4.7690,5.1202,6.2590],["New Hampshire",3.6011,4.2105,4.6554,5.7323],
-["New Jersey",3.6111,4.2443,4.5595,5.6341],["New Mexico",3.3070,3.7538,4.0895,5.1009],
-["New York",3.8151,4.3930,4.7874,6.0307],["North Carolina",3.1806,3.6290,4.0319,5.0639],
-["North Dakota",3.1908,3.5512,3.9723,5.0800],["Ohio",2.8322,3.3641,3.9051,5.3285],
-["Oklahoma",2.8910,3.3085,3.6147,4.7286],["Oregon",3.9972,4.2661,4.5566,5.9887],
-["Pennsylvania",3.8377,4.3325,4.7193,6.0996],["Rhode Island",3.4770,4.2192,4.5824,5.5759],
-["South Carolina",3.1702,3.6287,4.0329,4.9949],["South Dakota",3.0833,3.3592,3.9134,4.8691],
-["Tennessee",3.1414,3.6274,4.0298,5.2042],["Texas",3.0039,3.5105,3.8964,4.8767],
-["Utah",3.4178,3.6997,3.9503,5.4243],["Vermont",3.7370,4.3596,4.7756,5.7134],
-["Virginia",3.3856,3.9079,4.2977,5.6691],["Washington",4.3681,4.6228,4.9107,6.4601],
-["West Virginia",3.3815,3.7773,4.2295,5.7222],["Wisconsin",3.1166,3.7174,4.2690,5.2121],
-["Wyoming",3.4192,3.7210,4.0406,5.3585]];
+// State view from EIA only. Row: [state, regular, midgrade, premium, diesel, gasoline source label, diesel source label, gasoline is state series 1/0, diesel is state series 1/0]
+/*DATA:STATES:START*/var STDATA = {"week":"2026-11-30","states":[["Alabama",3.065,3.602,3.965,5.104,"Gulf Coast (PADD 3) regional average","Gulf Coast (PADD 3) regional average",0,0],["Alaska",4.693,5.212,5.377,5.91,"West Coast (PADD 5) regional average","West Coast excluding California (PADD 5) regional average",0,0],["Arizona",4.693,5.212,5.377,5.91,"West Coast (PADD 5) regional average","West Coast excluding California (PADD 5) regional average",0,0],["Arkansas",3.065,3.602,3.965,5.104,"Gulf Coast (PADD 3) regional average","Gulf Coast (PADD 3) regional average",0,0],["California",5.187,5.52,5.655,7.184,"California (EIA state series)","California (EIA state series)",1,1],["Colorado",3.135,3.536,3.849,5.528,"Colorado (EIA state series)","Rocky Mountain (PADD 4) regional average",1,0],["Connecticut",3.633,4.335,4.692,5.868,"New England (PADD 1A) regional average","New England (PADD 1A) regional average",0,0],["Delaware",3.814,4.364,4.673,5.945,"Central Atlantic (PADD 1B) regional average","Central Atlantic (PADD 1B) regional average",0,0],["District of Columbia",3.814,4.364,4.673,5.945,"Central Atlantic (PADD 1B) regional average","Central Atlantic (PADD 1B) regional average",0,0],["Florida",3.281,3.789,4.114,5.223,"Florida (EIA state series)","Lower Atlantic (PADD 1C) regional average",1,0],["Georgia",3.177,3.696,4.091,5.223,"Lower Atlantic (PADD 1C) regional average","Lower Atlantic (PADD 1C) regional average",0,0],["Hawaii",4.693,5.212,5.377,5.91,"West Coast (PADD 5) regional average","West Coast excluding California (PADD 5) regional average",0,0],["Idaho",3.362,3.727,4.031,5.528,"Rocky Mountain (PADD 4) regional average","Rocky Mountain (PADD 4) regional average",0,0],["Illinois",3.187,3.661,4.303,5.388,"Midwest (PADD 2) regional average","Midwest (PADD 2) regional average",0,0],["Indiana",3.187,3.661,4.303,5.388,"Midwest (PADD 2) regional average","Midwest (PADD 2) regional average",0,0],["Iowa",3.187,3.661,4.303,5.388,"Midwest (PADD 2) regional average","Midwest (PADD 2) regional average",0,0],["Kansas",3.187,3.661,4.303,5.388,"Midwest (PADD 2) regional average","Midwest (PADD 2) regional average",0,0],["Kentucky",3.187,3.661,4.303,5.388,"Midwest (PADD 2) regional average","Midwest (PADD 2) regional average",0,0],["Louisiana",3.065,3.602,3.965,5.104,"Gulf Coast (PADD 3) regional average","Gulf Coast (PADD 3) regional average",0,0],["Maine",3.633,4.335,4.692,5.868,"New England (PADD 1A) regional average","New England (PADD 1A) regional average",0,0],["Maryland",3.814,4.364,4.673,5.945,"Central Atlantic (PADD 1B) regional average","Central Atlantic (PADD 1B) regional average",0,0],["Massachusetts",3.585,4.24,4.645,5.868,"Massachusetts (EIA state series)","New England (PADD 1A) regional average",1,0],["Michigan",3.187,3.661,4.303,5.388,"Midwest (PADD 2) regional average","Midwest (PADD 2) regional average",0,0],["Minnesota",3.252,3.64,4.171,5.388,"Minnesota (EIA state series)","Midwest (PADD 2) regional average",1,0],["Mississippi",3.065,3.602,3.965,5.104,"Gulf Coast (PADD 3) regional average","Gulf Coast (PADD 3) regional average",0,0],["Missouri",3.187,3.661,4.303,5.388,"Midwest (PADD 2) regional average","Midwest (PADD 2) regional average",0,0],["Montana",3.362,3.727,4.031,5.528,"Rocky Mountain (PADD 4) regional average","Rocky Mountain (PADD 4) regional average",0,0],["Nebraska",3.187,3.661,4.303,5.388,"Midwest (PADD 2) regional average","Midwest (PADD 2) regional average",0,0],["Nevada",4.693,5.212,5.377,5.91,"West Coast (PADD 5) regional average","West Coast excluding California (PADD 5) regional average",0,0],["New Hampshire",3.633,4.335,4.692,5.868,"New England (PADD 1A) regional average","New England (PADD 1A) regional average",0,0],["New Jersey",3.814,4.364,4.673,5.945,"Central Atlantic (PADD 1B) regional average","Central Atlantic (PADD 1B) regional average",0,0],["New Mexico",3.065,3.602,3.965,5.104,"Gulf Coast (PADD 3) regional average","Gulf Coast (PADD 3) regional average",0,0],["New York",3.795,4.26,4.67,5.945,"New York (EIA state series)","Central Atlantic (PADD 1B) regional average",1,0],["North Carolina",3.177,3.696,4.091,5.223,"Lower Atlantic (PADD 1C) regional average","Lower Atlantic (PADD 1C) regional average",0,0],["North Dakota",3.187,3.661,4.303,5.388,"Midwest (PADD 2) regional average","Midwest (PADD 2) regional average",0,0],["Ohio",2.764,3.374,3.939,5.388,"Ohio (EIA state series)","Midwest (PADD 2) regional average",1,0],["Oklahoma",3.187,3.661,4.303,5.388,"Midwest (PADD 2) regional average","Midwest (PADD 2) regional average",0,0],["Oregon",4.693,5.212,5.377,5.91,"West Coast (PADD 5) regional average","West Coast excluding California (PADD 5) regional average",0,0],["Pennsylvania",3.814,4.364,4.673,5.945,"Central Atlantic (PADD 1B) regional average","Central Atlantic (PADD 1B) regional average",0,0],["Rhode Island",3.633,4.335,4.692,5.868,"New England (PADD 1A) regional average","New England (PADD 1A) regional average",0,0],["South Carolina",3.177,3.696,4.091,5.223,"Lower Atlantic (PADD 1C) regional average","Lower Atlantic (PADD 1C) regional average",0,0],["South Dakota",3.187,3.661,4.303,5.388,"Midwest (PADD 2) regional average","Midwest (PADD 2) regional average",0,0],["Tennessee",3.187,3.661,4.303,5.388,"Midwest (PADD 2) regional average","Midwest (PADD 2) regional average",0,0],["Texas",3.007,3.541,3.891,5.104,"Texas (EIA state series)","Gulf Coast (PADD 3) regional average",1,0],["Utah",3.362,3.727,4.031,5.528,"Rocky Mountain (PADD 4) regional average","Rocky Mountain (PADD 4) regional average",0,0],["Vermont",3.633,4.335,4.692,5.868,"New England (PADD 1A) regional average","New England (PADD 1A) regional average",0,0],["Virginia",3.177,3.696,4.091,5.223,"Lower Atlantic (PADD 1C) regional average","Lower Atlantic (PADD 1C) regional average",0,0],["Washington",4.466,4.824,5.023,5.91,"Washington (EIA state series)","West Coast excluding California (PADD 5) regional average",1,0],["West Virginia",3.177,3.696,4.091,5.223,"Lower Atlantic (PADD 1C) regional average","Lower Atlantic (PADD 1C) regional average",0,0],["Wisconsin",3.187,3.661,4.303,5.388,"Midwest (PADD 2) regional average","Midwest (PADD 2) regional average",0,0],["Wyoming",3.362,3.727,4.031,5.528,"Rocky Mountain (PADD 4) regional average","Rocky Mountain (PADD 4) regional average",0,0]]};/*DATA:STATES:END*/
 var GRADE_IDX={regular:1,mid:2,premium:3,diesel:4};
 var GRADE_LABEL={regular:"Regular",mid:"Mid-grade",premium:"Premium",diesel:"Diesel"};
-var NATIONAL={regular:AAA.national}; // AAA national regular; other grades shown vs state median
+var STATES=STDATA.states;
+var NATIONAL={regular:EIA.us[0]}; // EIA U.S. average regular
+function srcLabel(s){ // label for the selected grade
+  return grade==="diesel"?s[6]:s[5];
+}
+function isOwn(s){ return grade==="diesel"?s[8]===1:s[7]===1; }
 var grade="regular", query="";
 
 function fmt(n){return "$"+n.toFixed(3)}
@@ -293,7 +271,7 @@ function renderStates(){
     var diff=s[idx]-bench;
     var pct=Math.round((s[idx]-min)/(max-min)*100);
     html+='<button class="row" data-state="'+s[0]+'"><span class="rank">'+(i+1)+'</span>'
-      +'<span><span class="name">'+s[0]+'</span><div class="meta">'+GRADE_LABEL[grade]+' · rank '+(i+1)+' of 51</div>'
+      +'<span><span class="name">'+s[0]+'</span><div class="meta">'+GRADE_LABEL[grade]+' · rank '+(i+1)+' of 51'+(isOwn(s)?' · <b>EIA state price</b>':' · <span style="color:var(--muted)">'+srcLabel(s)+'</span>')+'</div>'
       +'<div class="bar"><i style="width:'+Math.max(pct,4)+'%"></i></div></span>'
       +'<span><span class="price">'+fmt(s[idx])+'</span><div class="vs '+(diff<=0?"cheaper":"pricier")+'">'
       +(diff<=0?"▼ ":"▲ ")+Math.abs(diff).toFixed(2).replace("0.",".")+' vs '+(grade==="regular"?"U.S. avg":"median")+'</div></span></button>';
@@ -314,7 +292,7 @@ function showDetail(name){
     +'<div><div class="k">12-gallon fill</div><div class="v">$'+(s[idx]*12).toFixed(2)+'</div></div>'
     +'<div><div class="k">15-gallon fill</div><div class="v">$'+(s[idx]*15).toFixed(2)+'</div></div>'
     +'<div><div class="k">Regular / Diesel</div><div class="v" style="font-size:17px;padding-top:4px">'+fmt(s[1])+' / '+fmt(s[4])+'</div></div>'
-    +'</div><p style="color:var(--muted);margin:12px 0 0">AAA statewide average as of '+fd(AAA.asof)+'. Shopping around still pays: stations a few blocks apart routinely differ by 20–40¢.</p>';
+    +'</div><p style="color:var(--muted);margin:12px 0 0">'+(isOwn(s)?'EIA publishes a weekly price for '+name+' itself. ':'EIA does not publish a price for '+name+' itself, so this is the '+srcLabel(s)+' that includes it. ')+'EIA weekly survey, week of '+fd(STDATA.week)+'. Shopping around still pays: stations a few blocks apart routinely differ by 20–40¢.</p>';
   d.classList.add("open");
   d.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
@@ -362,16 +340,16 @@ var TREND=EIA.trend.map(function(d){return [fd(d[0],{year:undefined}),d[1],d[0]]
   document.getElementById("regionLede").textContent="Regular gasoline, week of "+ws+"."+(wc&&gc?" The West Coast runs $"+(wc[1]-gc[1]).toFixed(2)+" "+(wc[1]>=gc[1]?"above":"below")+" the Gulf Coast.":"");
   var cs=CITIES.slice().sort(function(a,b){return b[1]-a[1]});
   document.getElementById("cityLede").textContent="The "+CITIES.length+" cities in the EIA weekly survey, week of "+ws+". "+cs[0][0].split(",")[0]+" is the priciest; "+cs[cs.length-1][0].split(",")[0]+" the cheapest.";
-  // AAA snapshot stats
-  var A=AAA,ad=fd(A.asof,{year:undefined});
-  document.getElementById("aaaBig").innerHTML="$"+A.national.toFixed(3)+"<small> /gal</small>";
-  document.getElementById("aaaSub").innerHTML="AAA price as of <b>"+fd(A.asof,{month:"long"})+"</b> (dated snapshot). "+(A.national<=A.prev?"Down":"Up")+" from $"+A.prev.toFixed(3)+" on "+fd(A.prevDate,{year:undefined})+" and $"+A.monthAgo.toFixed(3)+" a month earlier; a year ago it was $"+A.yearAgo.toFixed(3)+".";
+  // coverage card (EIA publishes state prices for 9 states only)
+  var ownCount=STATES.filter(function(s){return s[7]===1}).length;
+  document.getElementById("covBig").innerHTML=ownCount+"<small> states</small>";
+  document.getElementById("covSub").innerHTML="have their own EIA state price. The other "+(STATES.length-ownCount)+" entries (states and DC) show the EIA regional (PADD) average for their region, labeled on each row.";
   var srt=STATES.slice().sort(function(a,b){return a[1]-b[1]}),c0=srt[0],c1=srt[srt.length-1],c2=srt[srt.length-2];
   document.getElementById("rangeBig").textContent="$"+c0[1].toFixed(2)+" → $"+c1[1].toFixed(2);
-  document.getElementById("rangeSub").textContent=c0[0]+" ($"+c0[1].toFixed(3)+") to "+c1[0]+" ($"+c1[1].toFixed(3)+") — a $"+(c1[1]-c0[1]).toFixed(2)+" spread. "+c2[0]+" is next at $"+c2[1].toFixed(3)+".";
-  document.getElementById("statesLede").textContent="AAA daily state averages as of "+fd(A.asof,{month:"long"})+", cheapest first for the grade selected above. Tap any state for fill-up costs. These are statewide averages — individual stations vary, often by 30¢ or more.";
+  document.getElementById("rangeSub").textContent=c0[0]+" ($"+c0[1].toFixed(3)+") to "+c1[0]+" ($"+c1[1].toFixed(3)+"), regular, EIA weekly survey. States without their own EIA series use their regional average, so several states can share a price.";
+  document.getElementById("statesLede").textContent="EIA weekly retail survey, week of "+fd(STDATA.week)+", cheapest first for the grade selected above. EIA publishes its own weekly price for 9 states (California, Colorado, Florida, Massachusetts, Minnesota, New York, Ohio, Texas and Washington). For every other state and DC, the price shown is the EIA regional average (PADD region or sub-region) and is labeled that way. Tap any state for fill-up costs.";
   document.getElementById("footPill").textContent="Updated "+fd(EIA.updated);
-  document.getElementById("footSrc").innerHTML='Sources: state averages from <a href="https://gasprices.aaa.com/state-gas-price-averages/">AAA Fuel Prices</a> (price as of '+fd(A.asof)+', dated snapshot); regional, city, and trend data from the U.S. Energy Information Administration weekly retail survey, week of '+ws+', released '+fd(EIA.released)+' (<a href="https://www.eia.gov/petroleum/gasdiesel/">EIA Gasoline and Diesel Fuel Update</a>, public domain). '+(EIA.next?"EIA's next weekly release is scheduled for "+fd(EIA.next)+". ":"")+'Averages include taxes and describe a survey of stations, not the price at any one pump.';
+  document.getElementById("footSrc").innerHTML='Source: U.S. Energy Information Administration weekly retail gasoline and diesel survey, week of '+ws+', released '+fd(EIA.released)+' (<a href="https://www.eia.gov/petroleum/gasdiesel/">EIA Gasoline and Diesel Fuel Update</a>, public domain). State rows use the EIA state series where EIA publishes one, otherwise the EIA regional average, as labeled. '+(EIA.next?"EIA's next weekly release is scheduled for "+fd(EIA.next)+". ":"")+'Averages include taxes and describe a survey of stations, not the price at any one pump.';
 })();
 (function(){
   var W=720,H=280,P={l:44,r:14,t:16,b:34};
@@ -428,7 +406,7 @@ function renderCalc(){
 renderStates(); renderCalc();
 
 </script>
-<!--SITEKIT:FOOT:START--><footer class="sk-foot" aria-label="Site links"><nav><a href="/">Home</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></nav><p>&copy; 2026 DRV Staffing LLC. Data: U.S. Energy Information Administration; state averages from AAA (dated snapshot).</p></footer><script>(function(){var F='__skv';function sync(t){try{t[F]=t.value}catch(e){}}
+<!--SITEKIT:FOOT:START--><footer class="sk-foot" aria-label="Site links"><nav><a href="/">Home</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></nav><p>&copy; 2026 DRV Staffing LLC. Data: U.S. Energy Information Administration (public domain).</p></footer><script>(function(){var F='__skv';function sync(t){try{t[F]=t.value}catch(e){}}
 document.addEventListener('input',function(e){sync(e.target)},true);
 document.addEventListener('change',function(e){var t=e.target;if(!t||t.tagName==='SELECT'||!('value' in t))return;if(t[F]!==t.value){sync(t);t.dispatchEvent(new Event('input',{bubbles:true}))}},true);
 function replay(){var els=document.querySelectorAll('input,select,textarea');for(var i=0;i<els.length;i++){var t=els[i],d=false;

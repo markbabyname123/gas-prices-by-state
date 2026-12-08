@@ -1,6 +1,6 @@
 # Gas Prices by State
 
-Average gas prices by state, region and city: the EIA weekly retail survey with a 12-week trend chart, AAA state averages, and a fill-up and road-trip cost calculator.
+Average gas prices by state, region and city: the EIA weekly retail survey with a 12-week trend chart, EIA state and regional prices, and a fill-up and road-trip cost calculator.
 
 - Live: https://gas-prices-by-state.pages.dev/  (Cloudflare Pages project `gas-prices-by-state`, account c52d4a99df796c54e477605f02dbfcf8)
 - Owner: DRV Staffing LLC (Daniel Vahab). Cost: $0 (GitHub Actions free minutes + Cloudflare Pages free tier).
@@ -18,9 +18,8 @@ Average gas prices by state, region and city: the EIA weekly retail survey with 
 
 ## Data sources
 - [U.S. Energy Information Administration, Gasoline and Diesel Fuel Update](https://www.eia.gov/petroleum/gasdiesel/): weekly regional, city and national retail prices (public domain)
-- [AAA Fuel Prices](https://gasprices.aaa.com/state-gas-price-averages/): state averages, dated snapshot (not refreshed automatically)
 
-**Updated by hand:** the AAA state averages (`STATES` and `AAA` in `index.html`). AAA has no free API, so they are a dated snapshot.
+**State list:** built by `tools/update_data.py` from the EIA gasoline workbook (regular, midgrade, premium) and the EIA diesel workbook. EIA publishes 9 state series; every other state and DC is mapped to its EIA PADD region or sub-region and labeled as a regional average.
 
 ## One-time setup (already done unless noted)
 1. Cloudflare Pages project `gas-prices-by-state` exists; first deploy was made from the command line.
@@ -50,7 +49,7 @@ Review steps:
 6. Review takes days to a few weeks. Keep the About, Privacy and Contact pages live, and never click your own ads.
 7. Optional: create display ad units and paste their slot IDs into `"adsense_slots"` to fill the marked slots.
 
-**Content/copyright note:** the 50-state averages were collected from AAA's website. AAA's terms restrict reuse of its data, so before running ads either license a state-level source (AAA/OPIS, GasBuddy), remove the state list, or replace it with the 9 states EIA publishes weekly. The EIA data is public domain.
+**Licensing:** all prices are EIA data, a U.S. government work in the public domain, so ads are fine on this point.
 
 ## Analytics, search and monitoring
 - GA4 property 568214527, web stream 16502930220, measurement ID G-PBB0ZLTGSS (`ga4_id` in `site.config.json`).
