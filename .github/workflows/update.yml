@@ -10,6 +10,7 @@ on:
     paths-ignore: ["README.md", "OWNER_NOTES.md"]
 permissions:
   contents: write
+  actions: write    # keepalive
 concurrency:
   group: refresh-deploy
   cancel-in-progress: false
@@ -46,3 +47,8 @@ jobs:
       - name: Deploy skipped (no Cloudflare token yet)
         if: env.CF_TOKEN_SET != 'true'
         run: echo "::warning::CLOUDFLARE_API_TOKEN repo secret is not set, so the refreshed data was committed but not deployed. See README > One-time setup."
+      - name: Keepalive (stop GitHub disabling this schedule after 60 idle days)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/update.yml/enable" || true
