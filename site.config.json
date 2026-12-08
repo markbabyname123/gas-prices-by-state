@@ -1,0 +1,44 @@
+{
+  "publisher": "DRV Staffing LLC",
+  "contact_email": "daniel@drvstaffing.com",
+  "adsense_client": "ca-pub-XXXXXXXXXXXXXXXX",
+  "adsense_slots": {
+    "top": "",
+    "mid": "",
+    "bottom": ""
+  },
+  "legal_date": "2026-12-08",
+  "name": "Gas Prices by State",
+  "slug": "gas-prices-by-state",
+  "site_url": "https://gas-prices-by-state.pages.dev",
+  "ga4_id": "G-PBB0ZLTGSS",
+  "indexnow_key": "c9f01b9987bd0365c93c7a21476309fe",
+  "description": "Average gas prices by state, region and city: the EIA weekly retail survey with a 12-week trend chart, AAA state averages, and a fill-up and road-trip cost calculator.",
+  "og_tagline": "Gas prices by state, region and city, with a trend chart and fill-up calculator",
+  "theme_color": "#0d2233",
+  "favicon_text": "⛽",
+  "jsonld_type": "WebApplication",
+  "app_category": "ReferenceApplication",
+  "changefreq": "weekly",
+  "about_paras": [
+    "Gas Prices by State shows what drivers are paying at the pump across the United States: the federal government's weekly survey for every region and the ten cities it tracks, a 12-week national trend, and statewide averages for all 50 states and DC.",
+    "Pick a fuel grade, search any state, and use the calculator to price a fill-up or a road trip in any state."
+  ],
+  "sources": [
+    {
+      "name": "U.S. Energy Information Administration, Gasoline and Diesel Fuel Update",
+      "url": "https://www.eia.gov/petroleum/gasdiesel/",
+      "note": "weekly regional, city and national retail prices (public domain)"
+    },
+    {
+      "name": "AAA Fuel Prices",
+      "url": "https://gasprices.aaa.com/state-gas-price-averages/",
+      "note": "state averages, dated snapshot (not refreshed automatically)"
+    }
+  ],
+  "update_note": "The EIA regional, city and trend figures refresh automatically every week after EIA publishes its Monday survey (usually Tuesday). The AAA state averages are a dated snapshot and show the date they were collected.",
+  "disclaimer": "Averages describe a survey of stations, not the price at any one pump. Prices change daily.",
+  "footer_note": "Data: U.S. Energy Information Administration; state averages from AAA (dated snapshot).",
+  "privacy_thirdparty": "All prices are stored in the page, so your browser does not contact EIA or AAA when you visit. The calculator runs entirely in your browser.",
+  "data_date": "2026-12-08"
+}
