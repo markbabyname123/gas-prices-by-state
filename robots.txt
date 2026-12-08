@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gas-prices-by-state.pages.dev/sitemap.xml
+Sitemap: https://usgaspricesbystate.com/sitemap.xml

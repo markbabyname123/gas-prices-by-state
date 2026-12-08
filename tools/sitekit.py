@@ -47,6 +47,10 @@ def head_block(cfg, page, title, desc):
     if page == "404.html":
         url = None
     out = ["\n"]
+    _host = cfg["site_url"].split("//", 1)[-1].split("/", 1)[0]
+    if not _host.endswith(".pages.dev"):
+        # Old *.pages.dev address: send visitors to the custom domain (Pages has no free host-level 301 without Functions).
+        out.append('<script>/*domain-move*/if(/\\.pages\\.dev$/.test(location.hostname))location.replace("https://%s"+location.pathname+location.search+location.hash)</script>\n' % _host)
     out.append(f'<meta name="description" content="{esc(desc)}">\n')
     if url:
         out.append(f'<link rel="canonical" href="{esc(url)}">\n')

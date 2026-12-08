@@ -2,7 +2,7 @@
 
 Average gas prices by state, region and city: the EIA weekly retail survey with a 12-week trend chart, EIA state and regional prices, and a fill-up and road-trip cost calculator.
 
-- Live: https://gas-prices-by-state.pages.dev/  (Cloudflare Pages project `gas-prices-by-state`, account c52d4a99df796c54e477605f02dbfcf8)
+- Live: https://usgaspricesbystate.com/  (Cloudflare Pages project `gas-prices-by-state`, account c52d4a99df796c54e477605f02dbfcf8)
 - Owner: DRV Staffing LLC (Daniel Vahab). Cost: $0 (GitHub Actions free minutes + Cloudflare Pages free tier).
 - Updates: GitHub Actions workflow `.github/workflows/update.yml`, weekly (Tuesday, with a Wednesday retry), plus a manual **Run workflow** button (Actions tab). It refreshes the data, rebuilds and redeploys. Nothing depends on any personal computer or assistant.
 
