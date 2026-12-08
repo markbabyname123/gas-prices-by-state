@@ -205,6 +205,8 @@ def static_files(cfg):
         write("ads.txt", "# ads.txt placeholder. AdSense is not set up yet.\n# When adsense_client is set in site.config.json the build writes:\n# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0\n")
     if cfg.get("indexnow_key"):
         write(cfg["indexnow_key"] + ".txt", cfg["indexnow_key"])
+    # Search Console HTML-file verification (same token for every property of this Google account)
+    write("googlea5fec50d95725a24.html", "google-site-verification: googlea5fec50d95725a24.html\n")
     write("_headers", "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: interest-cohort=()\n\n/index.html\n  Cache-Control: public, max-age=300\n")
 
 
