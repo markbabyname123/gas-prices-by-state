@@ -16,6 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG_PATH = os.path.join(ROOT, "site.config.json")
 PAGES = ["index.html", "about/index.html", "privacy/index.html", "contact/index.html", "404.html"]
 DIST_SKIP = {".git", ".github", "tools", "dist", "node_modules", "README.md", "site.config.json", "data", ".gitignore", "OWNER_NOTES.md", ".wrangler"}
+EXTRA_DESC = {}  # rel -> meta description for generated entity pages (tools/entity_pages.py)
 PUB_RE = re.compile(r"^ca-pub-\d{16}$")
 
 
@@ -159,6 +160,7 @@ def apply_page(cfg, rel):
     orig = text
     title = page_title(text)
     desc = cfg["description"] if rel == "index.html" else cfg.get("page_desc", {}).get(rel, cfg["description"])
+    desc = EXTRA_DESC.get(rel, desc)
     # drop a stray original description meta outside our region (we write our own)
     if "<!--SITEKIT:HEAD:START-->" not in text:
         text = re.sub(r'<meta\s+name="description"[^>]*>\s*', "", text, count=1)
@@ -190,13 +192,15 @@ def write(rel, content):
             f.write(content)
 
 
-def static_files(cfg):
+def static_files(cfg, extra=()):
     base = cfg["site_url"].rstrip("/")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n")
     data_date = cfg.get("data_date") or datetime.date.today().isoformat()
     legal_date = cfg.get("legal_date", "2026-12-08")
     urls = [("/", data_date, "daily" if cfg.get("changefreq") == "daily" else cfg.get("changefreq", "weekly"), "1.0"),
             ("/about/", legal_date, "monthly", "0.5"), ("/privacy/", legal_date, "yearly", "0.3"), ("/contact/", legal_date, "yearly", "0.3")]
+    for rel, _d in extra:  # programmatic pages from tools/entity_pages.py
+        urls.append(("/" + rel[:-len("index.html")], data_date, "monthly", "0.6"))
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u, d, cf, p in urls:
         sm.append(f"  <url><loc>{base}{u}</loc><lastmod>{d}</lastmod><changefreq>{cf}</changefreq><priority>{p}</priority></url>")
@@ -216,8 +220,16 @@ def static_files(cfg):
 
 def build():
     cfg = load_cfg()
-    static_files(cfg)
-    for rel in PAGES:
+    extra = []
+    try:  # pre-rendered entity pages + home-page default answer; regenerated from the current DATA on every build
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import entity_pages
+        extra = entity_pages.generate(ROOT, cfg)
+        EXTRA_DESC.update(dict(extra))
+    except ImportError:
+        pass
+    static_files(cfg, extra)
+    for rel in PAGES + [r for r, _d in extra]:
         apply_page(cfg, rel)
     dist = os.path.join(ROOT, "dist")
     if os.path.isdir(dist):
